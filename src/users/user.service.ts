@@ -61,8 +61,9 @@ export class UserService {
     if (!match) throw new UnauthorizedException('password incorrect');
     const token = this.jwtService.sign(
       { sub: user.id, role: user.role, email: user.email },
-      { secret: 'SECRET_JWT_KEY', expiresIn: '1d' },
+      { secret: 'SECRET_JWT_KEY', expiresIn: '1d' }, 
     );
+
     return { access_token: token };
   }
 }

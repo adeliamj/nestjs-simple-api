@@ -38,10 +38,10 @@ import { AppController } from './app.controller';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET') || 'default_secret',
+        secret: configService.get<string>('JWT_SECRET') || 'verysecretkey123',
         signOptions: {
           expiresIn:
-            (configService.get<string>('JWT_EXPIRES_IN') as any) || '1d',
+            (configService.get<string>('JWT_EXPIRES_IN') as any) || '1h',
         },
       }),
       inject: [ConfigService],
